@@ -1,0 +1,56 @@
+<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice N°8</title>
+
+    <style>
+        #maZone {
+            width: 200px;
+            height: 100px;
+            padding: 40px;
+            background-color: #D9943B;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.4s ease;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Exercice N°8</h1>
+    <p>Passage d'objets en paramètres (this)</p>
+
+    <div id="maZone">
+        Passez le curseur ici
+    </div>
+
+    <script>
+        function mOver(obj) {
+            obj.innerHTML = "Merci !";
+            obj.style.backgroundColor = "rgb(0, 0, 255)";
+        }
+
+        function mOut(obj) {
+            obj.innerHTML = "Passez le curseur ici";
+            obj.style.backgroundColor = "rgb(217, 148, 59)"; // #D9943B
+        }
+
+        // On attache les événements
+        var zone = document.getElementById("maZone");
+
+        zone.onmouseover = function () {
+            mOver(this);
+        };
+
+        zone.onmouseout = function () {
+            mOut(this);
+        };
+    </script>
+
+</body>
+</html>

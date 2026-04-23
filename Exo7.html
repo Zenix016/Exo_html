@@ -1,0 +1,20 @@
+<meta charset="utf-8">
+<h1>Exercice N°7</h1>
+
+<p>Cookies</p>
+
+<p>Paramètres du navigateur</p>
+<script>
+  function checkCookies() {
+    if (navigator.cookieEnabled === true) {
+        document.getElementById("demo").innerHTML = "Les cookies sont autorisés";
+    } else {
+        document.getElementById("demo").innerHTML = "Les cookies ne sont pas autorisés";
+    }
+}
+
+// On lance la vérification dès le chargement de la page
+window.onload = checkCookies;
+</script>
+
+<p id="demo">Vérification en cours...</p>

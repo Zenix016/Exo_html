@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes exercices JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 { text-align: center; margin-bottom: 40px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        h2 { margin: 40px 0 20px; font-size: 1.4em; color: #ddd; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px; }
+        a {
+            display: block;
+            padding: 14px;
+            margin: 10px 0;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(90deg, #007BFF, #00c6ff);
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        a:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,123,255,0.4); }
+
+        .btc-card {
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid rgba(249, 165, 38, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .btc-card:hover { transform: scale(1.02); }
+        .btc-icon { font-size: 3.5em; margin-bottom: 15px; }
+        .btc-price { font-size: 3.2em; font-weight: bold; margin: 10px 0; color: #f7931a; text-shadow: 0 2px 10px rgba(247, 147, 26, 0.5); }
+        .btc-change { font-size: 1.4em; margin: 8px 0; font-weight: bold; }
+        .positive { color: #00ff9d; }
+        .negative { color: #ff4d4d; }
+        .btc-time { font-size: 0.95em; color: #aaa; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mes exercices JavaScript</h1>
+
+        <h2>Exercices de base</h2>
+        <a href="Exo1.html">Exercice 1</a>
+        <a href="Exo2.html">Exercice 2</a>
+        <a href="Exo3.html">Exercice 3</a>
+        <a href="Exo4.html">Exercice 4</a>
+        <a href="Exo5.html">Exercice 5</a>
+        <a href="Exo6.html">Exercice 6</a>
+        <a href="Exo7.html">Exercice 7</a>
+        <a href="Exo8.html">Exercice 8</a>
+        <a href="Exo9.html">Exercice 9</a>
+
+        <h2>Exercices mathématiques</h2>
+        <a href="bissextile2.html">PGCD</a>
+        <a href="bissextile3.html">Nombre premier</a>
+
+        <h2>Cours Bitcoin en direct</h2>
+        <div class="btc-card">
+            <div class="btc-icon">₿</div>
+            <div class="btc-price" id="btc-price">Chargement...</div>
+            <div class="btc-change" id="btc-change"></div>
+            <div class="btc-time" id="btc-time">Mise à jour toutes les 5 secondes</div>
+        </div>
+    </div>
+
+    <script>
+        const btcPriceEl  = document.getElementById('btc-price');
+        const btcChangeEl = document.getElementById('btc-change');
+        const btcTimeEl   = document.getElementById('btc-time');
+
+        function updateBTC() {
+            fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT')
+                .then(r => r.json())
+                .then(data => {
+                    const price = parseFloat(data.lastPrice);
+                    const change = parseFloat(data.priceChangePercent);
+
+                    btcPriceEl.textContent = price.toLocaleString('fr-FR', {
+                        style: 'currency',
+                        currency: 'USD',
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+
+                    btcChangeEl.textContent = change.toFixed(2) + '% (24h)';
+                    btcChangeEl.className = 'btc-change ' + (change >= 0 ? 'positive' : 'negative');
+
+                    btcTimeEl.textContent = 'Dernière mise à jour : ' + new Date().toLocaleTimeString('fr-FR');
+                })
+                .catch(() => {
+                    btcPriceEl.textContent = 'Erreur';
+                });
+        }
+
+        updateBTC();
+        setInterval(updateBTC, 5000);
+    </script>
+
+</body>
+</html>
+
+

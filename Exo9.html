@@ -1,0 +1,48 @@
+<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice N°9</title>
+</head>
+<body>
+
+    <h1>Exercice N°9</h1>
+
+    <p>Appel périodique de fonction</p>
+
+    <p>Un programme dans cette page démarre une horloge :</p>
+
+    <p id="demo">Chargement...</p>
+
+    <script>
+        function myTimer() {
+            var maintenant = new Date();
+
+            var heure = maintenant.toLocaleTimeString('fr-FR', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            var date = maintenant.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            document.getElementById("demo").innerHTML =
+                date.charAt(0).toUpperCase() + date.slice(1) + "<br>" + heure;
+        }
+
+        // Appel toutes les secondes
+        setInterval(myTimer, 1000);
+
+        // Appel immédiat au chargement
+        myTimer();
+    </script>
+
+</body>
+</html>

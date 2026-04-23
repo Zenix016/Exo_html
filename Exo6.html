@@ -1,0 +1,20 @@
+<meta charset="utf-8">
+<h1>Exercice N°6</h1>
+
+<p>Gestion des exceptions</p>
+<script>
+  function message() {
+    var txt = "";
+
+    try {
+        addlert("Bienvenue !");  // Fonction volontairement fausse pour déclencher une erreur
+    } catch (err) {
+        txt = "Il y a une erreur sur cette page !\n\n";
+        txt += "Description de l'erreur : " + err.message + "\n\n";
+        txt += "Cliquez sur OK pour continuer\n";
+        alert(txt);
+    }
+}
+</script>
+
+<input type="button" value="Voir le message" onclick="message()" />
